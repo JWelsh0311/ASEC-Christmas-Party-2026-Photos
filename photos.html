@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ASEC Christmas Photos 2026</title>
+<meta name="description" content="Join us for the ASEC Christmas Party 2026!">
+
+<link rel="stylesheet" href="photos.css">
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:title" content="ASEC Christmas Party 2026 Photos">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jwelsh0311.github.io/ASEC-Christmas-Party-2026-Photos/">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-container">
+    <img src="ASEC.jpg" alt="ASEC Logo" class="logo">
+	<h1 style="color: #fff; font-size:2em; margin:0;">Christmas 2026!</h1>
+  </div>
+</header>
+
+<div class="snow-container"></div>
+
+<main>
+   <div class="photo-gallery">
+
+    <img src="ben.jpg" alt="Ben" onclick="openPhoto(this)">
+    <img src="jan.jpg" alt="Jan" onclick="openPhoto(this)">
+    <img src="lanie.jpg" alt="Lanie" onclick="openPhoto(this)">
+    <img src="alan.jpg" alt="Alan" onclick="openPhoto(this)">
+    <img src="nichole.jpg" alt="Nichole" onclick="openPhoto(this)">
+    <img src="sam.jpg" alt="Sam" onclick="openPhoto(this)">
+    <img src="jody.jpg" alt="Jody" onclick="openPhoto(this)">
+    <img src="richie.jpg" alt="Richie" onclick="openPhoto(this)">
+	<img src="jeff dancing.jpg" alt="Jeff Dancing" onclick="openPhoto(this)">
+	<img src="nicole.jpg" alt="Nicole" onclick="openPhoto(this)">
+	<img src="bowdi.jpg" alt="Bowdi" onclick="openPhoto(this)">
+	<img src="alan and jodi.jpg" alt="Alan and Jodi" onclick="openPhoto(this)">
+	<img src="bowdi and jodi.jpg" alt="Bowdi and Jodi" onclick="openPhoto(this)">
+	<img src="larry, curly, and moe.jpg" alt="Larry, Curly, and Moe" onclick="openPhoto(this)">
+	<img src="leadership.jpg" alt="Ledership" onclick="openPhoto(this)">
+	<img src="gifts.jpg" alt="Gifts" onclick="openPhoto(this)">
+	<img src="group 1.jpg" alt="Group 1" onclick="openPhoto(this)">
+	<img src="group 2.jpg" alt="Group 2" onclick="openPhoto(this)">
+	<img src="group 3.jpg" alt="Group 4" onclick="openPhoto(this)">
+	<img src="group 4.jpg" alt="Group 4" onclick="openPhoto(this)">
+	<img src="group 5.jpg" alt="Group 5" onclick="openPhoto(this)">
+	<img src="group 6.jpg" alt="Group 6" onclick="openPhoto(this)">
+	<img src="group 7.jpg" alt="Group 7" onclick="openPhoto(this)">
+	<img src="group 8.jpg" alt="Group 8" onclick="openPhoto(this)">
+
+  </div>
+  
+  <!-- Photo viewer -->
+<div id="photoViewer" class="photo-viewer" onclick="closePhoto(event)">
+  <button class="close-viewer" onclick="closePhoto()">×</button>
+
+  <img id="expandedPhoto" src="" alt="Expanded party photo">
+
+  <a id="downloadPhoto" class="download-button" href="" download
+     aria-label="Download photo" onclick="event.stopPropagation()">↓</a>
+</div>
+</main>
+
+<script>
+const snowContainer = document.querySelector('.snow-container');
+const numberOfSnowflakes = 50; // adjust for heavier or lighter snowfall
+
+for (let i = 0; i < numberOfSnowflakes; i++) {
+  const snowflake = document.createElement('div');
+  snowflake.classList.add('snowflake');
+  snowflake.textContent = '❄';  // you can use other unicode snowflakes too
+  snowflake.style.left = Math.random() * 100 + 'vw'; // random horizontal position
+  snowflake.style.animationDuration = 5 + Math.random() * 10 + 's'; // random speed
+  snowflake.style.fontSize = 5 + Math.random() * 15 + 'px'; // random size
+  snowContainer.appendChild(snowflake);
+}
+
+// Photo viewer
+function openPhoto(photo) {
+  const viewer = document.getElementById('photoViewer');
+  const expanded = document.getElementById('expandedPhoto');
+  const download = document.getElementById('downloadPhoto');
+
+  expanded.src = photo.src;
+  download.href = photo.src;
+  download.download = photo.src.split('/').pop();
+
+  viewer.style.display = 'flex';
+}
+
+function closePhoto(event) {
+  if (!event || event.target.id === 'photoViewer' ||
+      event.target.classList.contains('close-viewer')) {
+    document.getElementById('photoViewer').style.display = 'none';
+  }
+}
+
+// Close viewer with Escape
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    document.getElementById('photoViewer').style.display = 'none';
+  }
+});
+</script>
+
+<footer>
+  <p>© 2026 John Welsh</p>
+</footer>
+
+</body>
+</html>
